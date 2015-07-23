@@ -22,7 +22,7 @@ This guide assumes you have knowledge of programming languages, _xCode_ with the
 3.  Drag and drop the _PushKit.framework_ folder into _xCode_ as shown in the following screen.
 ![Step_2](images/examples/simple_ios/Step_2.png)
 
-> For Step by Step instructions on creating a new application that receives push notifications from scratch visit the [Simple iOS Push App Tutorial](ios-simple-example).
+[](Comment > For Step by Step instructions on creating a new application that receives push notifications from scratch visit the [Simple iOS Push App Tutorial](ios-simple-example).)
 
 
 ###	Step 2 - Add the Dependencies
