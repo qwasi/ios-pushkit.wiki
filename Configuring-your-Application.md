@@ -10,7 +10,7 @@ This guide assumes you have knowledge of programming languages, _xCode_ with the
 
 * An iOS application provisioned for push. See the [iOS Getting Started Guide](getting-started)
 
-* An iOS device connected to your Mac with a USB and configured in your [Provisioning Profile.](getting-started#provisioning-profile)
+* An iOS device connected to your Mac with a USB and configured in your [Provisioning Profile.](getting-started#creating-aprovisioning-profile)
 
 
 ###	Step 1 - Add the _PushKit.framework_
