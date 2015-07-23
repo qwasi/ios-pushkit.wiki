@@ -2,7 +2,7 @@ The QWASI iOS SDK is a custom framework (PushKit.framework) that provides the in
 
 The QWASI iOS SDK contains four main components.
 
-[`@class NotificationManager;`][notificationmanager]
+[`@class NotificationManager;`](notificationmanager)
 
 [`@protocol NotificationManagerDelegate <UIApplicationDelegate>`][notificationmanagerdelegate]
 
