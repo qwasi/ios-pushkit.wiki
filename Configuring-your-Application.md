@@ -54,6 +54,7 @@ The *PushKit.framework* requires that you also link your project with *CoreLocat
 
 Import `PushKit/PushKit.h` in your project's precompiled header.  Every project has a file such as `ProjectName-Prefix.pch`
 
+```
     //
     //  Prefix header
     //
@@ -69,6 +70,7 @@ Import `PushKit/PushKit.h` in your project's precompiled header.  Every project 
         #import <Foundation/Foundation.h>
         #import <PushKit/PushKit.h>
     #endif
+```
 
 ### Step 5 - Configure `AppDelegate.h` and `AppDelegate.m`
 
