@@ -16,7 +16,7 @@ The QWASI iOS SDK contains four main components.
 
 ### NotificationManager
 
-The NotificationManager object is a singleton (as denoted by the `+(NotificationManager *) shared;`). It contains the userToken, application id and a flag to ENABLE or DISABLE access to QWASI Services. The important fields for this object are set using the `PushKit.plist` file described in Step 4 of the [Config QWASI Guide](portal#doc?ios-sdk-2).  If you are not using the `PushKit.plist` file, you can use the `initWithApplication` method.
+The NotificationManager object is a singleton (as denoted by the `+(NotificationManager *) shared;`). It contains the userToken, application id and a flag to ENABLE or DISABLE access to QWASI Services. The important fields for this object are set using the `PushKit.plist` file described in Step 4 of the [Config QWASI Guide](configuring-your-application).  If you are not using the `PushKit.plist` file, you can use the `initWithApplication` method.
 
 ```objc
 @interface NotificationManager : NSObject
