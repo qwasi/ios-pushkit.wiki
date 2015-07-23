@@ -2,10 +2,7 @@
 
 The following documents are intended to get a developer started using the QWASI iOS SDK for building sophisticated event based engagements that utilize Push, Location, Analytics and Events.
 
-### Introduction
 **[Overview](Overview)** : A brief overview of the QWASI iOS SDK and concepts they are built upon.
-
-### iOS SDK
 
 *  **[Getting Started Guide](getting-started)** : This document walks you through creating and configuring your iOS App ID and Creating your Push Certificates in the Apple Developer Portal.
 *  **[Configuring your Application](configuring-your-application)** : This document walks you through configuring your iOS Application to use the QWASI PushKit Framework.
