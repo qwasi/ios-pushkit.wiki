@@ -1,8 +1,4 @@
-## iOS SDK ##
-
-##Getting Started Guide
-
-### Introduction to the QWASI iOS SDK
+## Introduction to the QWASI iOS SDK
 Building an Application using the QWASI iOS SDK (PushKit.framework) requires several steps prior to coding. This document assumes all Apple iOS Developer accounts have been setup and established. We will guide you through:
 
 *  Preparing the [iOS App ID](#creating-and-configuring-your-ios-app-id)
@@ -13,7 +9,7 @@ Building an Application using the QWASI iOS SDK (PushKit.framework) requires sev
 
 The next document will assist you in configuring your App and ensuring it has been initialized in Xcode and is ready for integration with the QWASI iOS SDK.  This document will provide the reader with a guide to the creation of a proper iOS provisioning profile, the setting of their application in the QWASI Developer Dashboard and the setting up of Xcode.
 
-### Requirements
+## Requirements
 
 Knowledge of programming languages, the iOS SDK and an account with iOS developer access is required.
 
@@ -23,7 +19,7 @@ Knowledge of programming languages, the iOS SDK and an account with iOS develope
 
 *  iOS 7.1+
 
-###	Creating and Configuring your iOS App ID
+##	Creating and Configuring your iOS App ID
 
 > **_Please Note: If you have already provisioned an application, this section can be skipped._**
 
