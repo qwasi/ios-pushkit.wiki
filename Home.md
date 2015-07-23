@@ -1,8 +1,9 @@
 # SDK Documentation
 
+> The **ios-pushkit** is our legacy SDK.  It will continue to be supported, but we strongly suggest moving to our [Open Source Library](https://github.com/qwasi/ios-library) that is available from [CocoaPods](http://cocoapods.org).
+
 The following documents are intended to get a developer started using the QWASI iOS SDK for Push and Location.
 
-The **ios-pushkit** is our legacy SDK.  It will continue to be supported, but we strongly suggest moving to our [Open Source Library](https://github.com/qwasi/ios-library) that is available from [CocoaPods](http://cocoapods.org).
 
 ### Introduction
 **[Overview](Overview)** : A brief overview of the QWASI iOS SDK and concepts they are built upon.
