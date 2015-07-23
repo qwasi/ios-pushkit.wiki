@@ -8,7 +8,7 @@ This guide assumes you have knowledge of programming languages, _xCode_ with the
 
 * The latest Xcode and iOS for development
 
-* An iOS application provisioned for push. See the [iOS Getting Started Guide](getting-started)
+* An iOS application provisioned for push. See the [iOS Getting Started Guide](getting-started#creating-and-configuring-your-ios-app-id)
 
 * An iOS device connected to your Mac with a USB and configured in your [Provisioning Profile.](getting-started#create-a-provisioning-profile)
 
@@ -243,4 +243,3 @@ If your QWASI account has Location Services enabled, you can begin tracking your
 ```objc
 [LocationManager shared].enabled = YES;
 ```
-
