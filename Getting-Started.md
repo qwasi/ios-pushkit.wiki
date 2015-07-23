@@ -7,7 +7,7 @@ Building an Application using the QWASI iOS SDK (PushKit.framework) requires sev
 
 *  Creating the [iOS Provisioning Profile](#create-a-provisioning-profile)
 
-The next document will assist you in configuring your App and ensuring it has been initialized in Xcode and is ready for integration with the QWASI iOS SDK.  This document will provide the reader with a guide to the creation of a proper iOS provisioning profile, the setting of their application in the QWASI Developer Dashboard and the setting up of Xcode.
+The next document will assist you in configuring your App and ensuring it has been initialized in Xcode and is ready for integration with the QWASI iOS SDK.  This document will provide the reader with a guide to the creation of a proper iOS provisioning profile, generating APNs Push Certificates and the setting up of Xcode.
 
 ## Requirements
 
