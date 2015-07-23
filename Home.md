@@ -3,7 +3,7 @@
 The following documents are intended to get a developer started using the QWASI iOS SDK for Push and Location.
 
 ### Introduction
-**[Overview](overview.md)** : A brief overview of the QWASI iOS SDK and concepts they are built upon.
+**[Overview](Overview)** : A brief overview of the QWASI iOS SDK and concepts they are built upon.
 
 ### iOS SDK
 
