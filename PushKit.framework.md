@@ -33,10 +33,6 @@ The NotificationManager object is a singleton (as denoted by the `+(Notification
 @property (nonatomic,readonly) NSString* pushToken;    // APNS Push Token
 @property (nonatomic) PKNotificationMode notificationMode;
 
-@property (nonatomic) DEPRECATED_ATTRIBUTE BOOL locationEnabled;              // Deprecated
-@property (nonatomic) DEPRECATED_ATTRIBUTE PKLocationMode locationMode;       // Deprecated
-@property (nonatomic, readonly) DEPRECATED_ATTRIBUTE CLLocation* lastLocation;// Deprecated
-
 +(NotificationManager*)shared;                         // The shared manager instance
 
 -(void)configureWithApplication:(NSString*)appId
