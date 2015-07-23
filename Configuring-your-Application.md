@@ -54,90 +54,93 @@ The *PushKit.framework* requires that you also link your project with *CoreLocat
 
 Import `PushKit/PushKit.h` in your project's precompiled header.  Every project has a file such as `ProjectName-Prefix.pch`
 
-```
-    //
-    //  Prefix header
-    //
+```objc
+//
+//  Prefix header
+//
+ 
+#import <Availability.h>
 
-    #import <Availability.h>
+#ifndef __IPHONE_5_0
+   #warning "This project uses features only available in iOS SDK 5.0 and later."
+#endif
 
-    #ifndef __IPHONE_5_0
-    #warning "This project uses features only available in iOS SDK 5.0 and later."
-    #endif
-
-    #ifdef __OBJC__
-        #import <UIKit/UIKit.h>
-        #import <Foundation/Foundation.h>
-        #import <PushKit/PushKit.h>
-    #endif
+#ifdef __OBJC__
+    #import <UIKit/UIKit.h>
+    #import <Foundation/Foundation.h>
+    #import <PushKit/PushKit.h>
+#endif
 ```
 
 ### Step 5 - Configure `AppDelegate.h` and `AppDelegate.m`
 
 The `AppDelegate.h` needs to implement the `NotificationManagerDelegate` prototype.
 
-    #import <UIKit/UIKit.h>
-    #import <PushKit/PushKit.h> // If you have not added the header to the ProjectName-Prefix.pch
+```ojbc
+#import <UIKit/UIKit.h>
+#import <PushKit/PushKit.h> // If you have not added the header to the ProjectName-Prefix.pch
 
-    @interface AppDelegate : UIResponder <UIApplicationDelegate, NotificationManagerDelegate>
+@interface AppDelegate : UIResponder <UIApplicationDelegate, NotificationManagerDelegate>
 
-    @property (strong, nonatomic) UIWindow *window;
+@property (strong, nonatomic) UIWindow *window;
 
-    @end
+@end
+```
 
 Modify AppDelegate.m to initialize with PushKit. PushKit initialization will happen automatically when the application launches. This happens when the `didFinishLaunchingWithOptions` in `AppDelegate.m` returns. You also should implement the `didRegisterForApplication` and `didReceiveNotification` methods.
 
-    @implementation AppDelegate
+```objc
+@implementation AppDelegate
 
-	- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
 
-        // If we are using Sandbox Mode (for development only)
-        #ifdef DEBUG
-            [NotificationManager shared].debug = YES;
-        #endif
+    // If we are using Sandbox Mode (for development only)
+    #ifdef DEBUG
+        [NotificationManager shared].debug = YES;
+    #endif
 
-        // Push notifications are enabled by default, but can be disabled
-        // This is useful if you want to have another user interface perform an opt-in
-        // [NotificationManager shared].pushEnabled = NO;
-		[NotificationManager shared].userToken = @"17755551212";
+    // Push notifications are enabled by default, but can be disabled
+    // This is useful if you want to have another user interface perform an opt-in
+    // [NotificationManager shared].pushEnabled = NO;
+    [NotificationManager shared].userToken = @"17755551212";
 
-        // Here we are going to allow notifications in the background
-        [NotificationManager shared].notificationMode = PKNotificationModeAll;
+    // Here we are going to allow notifications in the background
+    [NotificationManager shared].notificationMode = PKNotificationModeAll;
 
-        // Location tracking is disabled by default and requires manual activation at anytime
-        [NotificationManager shared].locationEnabled = NO; // YES to activate
-        [NotificationManager shared].locationMode |= PKLocationModeTrackChangesAlways;
+    // Location tracking is disabled by default and requires manual activation at anytime
+    [LocationManager shared].enabled = NO; // YES to activate
+    [LocationManager shared].locationMode |= PKLocationModeTrackChangesInUse;
 
-        [[NotificationManager shared] subscribeToChannels: @[ @"foo"]];
+    [[NotificationManager shared] subscribeToChannels: @[ @"foo"]];
 
-        // Event reporting is enabled by default, it can easily be disabled at any time
-        // [NotificationManager shared].eventsEnabled = NO;
-        [[NotificationManager shared] postEvent: @"Foo" withData: @{@"SomeField" : @"SomeValue"}];
+    // Event reporting is enabled by default, it can easily be disabled at any time
+    // [NotificationManager shared].eventsEnabled = NO;
+    [[NotificationManager shared] postEvent: @"Foo" withData: @{@"SomeField" : @"SomeValue"}];
 
-        // To augment any class that you want to use receive PushKit Notifications on add an observer
-        //  to PushKit.  This will allow you to receive notifications on another class instead of the AppDelegate didReceiveNotification
-        [[NSNotificationCenter defaultCenter] addObserver: self selector: @selector(gotAMessage:) name: @"PushKit.didReceiveNotification" object: nil];
+    // To augment any class that you want to use receive PushKit Notifications on add an observer
+    //  to PushKit.  This will allow you to receive notifications on another class instead of the AppDelegate didReceiveNotification
+    [[NSNotificationCenter defaultCenter] addObserver: self selector: @selector(gotAMessage:) name: @"PushKit.didReceiveNotification" object: nil];
 
-        return YES;
-    }
+    return YES;
+}
 
-    - (void)gotAMessage:(NSNotification*)note {
-      // note.object is an instance of PKNotification
-      NSLog(@"Got a note here %@", note.object);
-    }
+- (void)gotAMessage:(NSNotification*)note {
+    // note.object is an instance of PKNotification
+    NSLog(@"Got a note here %@", note.object);
+}
 
-	-(void)didInitializeNotificationManager:(NotificationManager *)manager {
-		NSLog(@"App has registered for your Push Application: %@", manager.application);
-	}
+-(void)didInitializeNotificationManager:(NotificationManager *)manager {
+    NSLog(@"App has registered for your Push Application: %@", manager.application);
+}
 
-	-(void)didFailToInitializeNotificationManager:(NotificationManager *)manager withError:(NSError *)err {
-		NSLog(@"%@", err);
-	}
+-(void)didFailToInitializeNotificationManager:(NotificationManager *)manager withError:(NSError *)err {
+    NSLog(@"%@", err);
+}
 
-	-(void)didReceiveNotification:(PKNotification *)note {
-		NSLog(@"Got a notification! %@", note);
-	}
-
+-(void)didReceiveNotification:(PKNotification *)note {
+    NSLog(@"Got a notification! %@", note);
+}
+```
 
 ### Step 6 - Configure your Application to communicate with QWASI
 
