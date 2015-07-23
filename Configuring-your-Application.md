@@ -76,7 +76,7 @@ Import `PushKit/PushKit.h` in your project's precompiled header.  Every project 
 
 The `AppDelegate.h` needs to implement the `NotificationManagerDelegate` prototype.
 
-```ojbc
+```objc
 #import <UIKit/UIKit.h>
 #import <PushKit/PushKit.h> // If you have not added the header to the ProjectName-Prefix.pch
 
@@ -146,9 +146,9 @@ Modify AppDelegate.m to initialize with PushKit. PushKit initialization will hap
 
 For your application to communicate with QWASI it must set the following properties.
 
-1.  The _App Id_ you received from your [QWASI Application](/portal#applications).
+1.  The _App Id_ you received from your QWASI Account Manager.
 
-2.  The _API Key_ you received from your [QWASI Application](/portal#applications).
+2.  The _API Key_ you received from your QWASI Account Manager.
 
 3.  _Optional_ - if you are using a QWASI API Server other than https://api.qwasi.com/v1 you will also need an _API URL_ as well
 
@@ -158,8 +158,9 @@ You can configure these properties either in code by calling `NotificationManage
 
 To set the properties in code you should call `configureWithApplication` in your `AppDelegate.m` as follows
 
+```objc
     [[NotificationManager shared] configureWithApplication:(NSString *) withApiKey:(NSString *) withApiUrl:(NSString *)];
-
+```
 
 #### 6.1.2 Configuring a PushKit.plist file
 
@@ -171,9 +172,9 @@ To set the properties in code you should call `configureWithApplication` in your
 
 4.  Create an `app_id` property by clicking on the <span class="fa fa-plus-circle"></span> as shown below.
 
-5.  Set the `app_id` value to the _App Id_ you received from your [QWASI Application](/portal#applications).
+5.  Set the `app_id` value to the _App Id_ you received from your QWASI Account Manager.
 
-6.  Also create a `api_key` property and set the value to the _API Key_ you received from your [QWASI Application](/portal#applications).
+6.  Also create a `api_key` property and set the value to the _API Key_ you received from your QWASI Account Manager.
 
 7.  _Optional_ - if you are using a QWASI API Server other than https://api.qwasi.com/v1 you can add `api_url` as well
 
