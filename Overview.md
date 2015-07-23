@@ -1,6 +1,6 @@
 ## Push Notifications
 
-Our goal is to get you up and running with Push on iOS and Android in minutes.  View our [Getting Started with iOS](ios-sdk) Guide.
+Our goal is to get you up and running with Push on iOS and Android in minutes.  View our [Getting Started with iOS](getting started) Guide.
 
 ***
 ## Events
