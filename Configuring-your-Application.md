@@ -159,7 +159,7 @@ You can configure these properties either in code by calling `NotificationManage
 To set the properties in code you should call `configureWithApplication` in your `AppDelegate.m` as follows
 
 ```objc
-    [[NotificationManager shared] configureWithApplication:(NSString *) withApiKey:(NSString *) withApiUrl:(NSString *)];
+[[NotificationManager shared] configureWithApplication:(NSString *) withApiKey:(NSString *) withApiUrl:(NSString *)];
 ```
 
 #### 6.1.2 Configuring a PushKit.plist file
@@ -191,26 +191,28 @@ Under most circumstances a user token should be associated with a device.  This 
 
 When a push notification has been sent to a QWASI push enabled device, the `didReceiveNotification` method is invoked. This method should also be present in the `AppDelegate.m` file. If you want to receive notifications elsewhere in your application, we suggest using the iOS event bus.
 
-    // This method is called every time a new notification is received in the AppDelegate
-    -(void)didReceiveNotification:(PKNotification *)note {
-        NSLog(@"Got a notification! %@", note);
-    }
+```objc
+// This method is called every time a new notification is received in the AppDelegate
+-(void)didReceiveNotification:(PKNotification *)note {
+    NSLog(@"Got a notification! %@", note);
+}
 
-    // Receiving a PKNotification on a class other than the AppDelegate use the iOS event bus
-    [[NSNotificationCenter defaultCenter] addObserver: self selector: @selector(gotAMessage:) name: @"PushKit.didReceiveNotification" object: nil];
+// Receiving a PKNotification on a class other than the AppDelegate use the iOS event bus
+[[NSNotificationCenter defaultCenter] addObserver: self selector: @selector(gotAMessage:) name: @"PushKit.didReceiveNotification" object: nil];
 
-    // Example NSNotification
-    - (void)gotAMessage:(NSNotification*)note {
-      // note.object is an instance of PKNotification
-      NSLog(@"Got a note here %@", note.object);
-    }
-
+// Example NSNotification
+- (void)gotAMessage:(NSNotification*)note {
+  // note.object is an instance of PKNotification
+  NSLog(@"Got a note here %@", note.object);
+}
+```
 
 #### Sending a Push Notification.
 
 The most simple way to test sending a Push Notification to your App is using `curl`.  Notice that the API KEY and APP ID are required.  The "to" parameter can be a user token set in the app OR for tags use `"tags":["baseball"]`.  Your API server may be different in production.
 
-    curl -X POST -H Content-Type:application/json -H X-QWASI-API-KEY:YOUR_API_KEY -H X-QWASI-APP-ID:YOUR_APP_ID -H Cache-Control:no-cache -H -d '{
+```
+curl -X POST -H Content-Type:application/json -H X-QWASI-API-KEY:YOUR_API_KEY -H X-QWASI-APP-ID:YOUR_APP_ID -H Cache-Control:no-cache -H -d '{
         "jsonrpc":"2.0",
         "id":1234,
         "method":"message.send",
@@ -225,17 +227,20 @@ The most simple way to test sending a Push Notification to your App is using `cu
             }
         }
     }' https://api.qwasi.com/v1
-
+```
 #### Event Notifications
 
 If you would like to send application usage or notifications back to your systems, or to your QWASI AIM Account, we suggest using the built in Event Notification Service. Events can be anything you dream up. The data you send back to QWASI is an `NSDictionary` object, so it can contain anything.
 
-    [[NotificationManager shared] postEvent: @"Foo" withData: @{@"SomeField" : @"SomeValue"}];
-
+```objc
+[[NotificationManager shared] postEvent: @"Foo" withData: @{@"SomeField" : @"SomeValue"}];
+```
 #### Enabling Location Services
 
 If your QWASI account has Location Services enabled, you can begin tracking your app location usage by adding the following line after the app has successfully registered with QWASI.
-<!--For more information on how Locations and Beacons are managed with the QWASI SDK visit the [Location Services Guide](portal#doc?location).-->
+<!--For more information on how Locations and Beacons are managed with the QWASI SDK visit the [Location Services Guide](location).-->
 
-	[NotificationManager shared].locationEnabled = YES;
-<br><br>
+```objc
+[LocationManager shared].enabled = YES;
+```
+
