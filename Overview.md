@@ -3,7 +3,7 @@
 Our goal is to get you up and running with Push on iOS and Android in minutes.  View our [Getting Started with iOS](getting started) Guide.
 
 ***
-## Events
+## [Events](Configuring-your-Application#event-notifications)
 
 Events are notifications back to QWASI from your application or your backend system. Events basically describe an action that has occurred either in your iOS Application, on your website, in your CRM, or from _the Internet of Things_.  Any communication sent or received by QWASI automatically generates an event.  Likewise, as a developer you may want to send us an event when one of your users logs into your website, or abandons a shopping cart, or turns on a light switch.  We don't care, but you might.  Look in any of the SDK documentation on how to send events to QWASI from your App.  The API documentation describes how you would accomplish this via a third party system.
 
