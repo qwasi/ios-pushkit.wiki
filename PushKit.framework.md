@@ -22,22 +22,22 @@ The NotificationManager object is a singleton (as denoted by the `+(Notification
 @interface NotificationManager : NSObject
 
 @property (nonatomic) id delegate;
-@property (nonatomic,readonly) NSString* application;               // The application id
-@property (nonatomic,readonly) NSString* apiUrl;                    // URL of api server
-@property (nonatomic,readonly) NSString* deviceId;                  // Automatically assigned device id
-@property (nonatomic,readwrite) BOOL debug;                         // set the device debug flag
-@property (nonatomic) NSString* userToken;                          // The device user token
-@property (nonatomic) BOOL enabled;                                 // Enable/Disable the library
+@property (nonatomic,readonly) NSString* application;  // The application id
+@property (nonatomic,readonly) NSString* apiUrl;       // URL of api server
+@property (nonatomic,readonly) NSString* deviceId;     // Automatically assigned device id
+@property (nonatomic,readwrite) BOOL debug;            // set the device debug flag
+@property (nonatomic) NSString* userToken;             // The device user token
+@property (nonatomic) BOOL enabled;                    // Enable/Disable the library
 
-@property (nonatomic,readwrite) BOOL pushEnabled;                   // Enable/Disable push notification
-@property (nonatomic,readonly) NSString* pushToken;                 // APNS Push Token
+@property (nonatomic,readwrite) BOOL pushEnabled;      // Enable/Disable push notification
+@property (nonatomic,readonly) NSString* pushToken;    // APNS Push Token
 @property (nonatomic) PKNotificationMode notificationMode;
 
 @property (nonatomic) DEPRECATED_ATTRIBUTE BOOL locationEnabled;              // Deprecated
 @property (nonatomic) DEPRECATED_ATTRIBUTE PKLocationMode locationMode;       // Deprecated
 @property (nonatomic, readonly) DEPRECATED_ATTRIBUTE CLLocation* lastLocation;// Deprecated
 
-+(NotificationManager*)shared;                                      // The shared manager instance
++(NotificationManager*)shared;                         // The shared manager instance
 
 -(void)configureWithApplication:(NSString*)appId
                      withApiKey:(NSString*)apiKey
@@ -49,7 +49,7 @@ The NotificationManager object is a singleton (as denoted by the `+(Notification
 -(void)subscribeToChannels:(NSArray*)channels;
 -(void)unsubscribeToChannels:(NSArray*)channels;
 
--(BOOL)pollForNotifications;                 // Poll for Notifications if push is off or disabled
+-(BOOL)pollForNotifications;        // Poll for Notifications if push is off or disabled
 
 -(NSString*)versionString;
 +(NSString*)versionString;
